@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CNC LASER DZ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#00adb5;--secondary:#2c3e50;--accent:#ff5722;--dark:#1a1a2e;--light:#f8f9fa;--white:#ffffff;--gray:#6c757d;--success:#28a745;--danger:#dc3545;--shadow:0 4px 20px rgba(0,0,0,0.08);--shadow-lg:0 10px 40px rgba(0,0,0,0.12);--radius:16px;--radius-sm:10px;--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--dark);direction:rtl;overflow-x:hidden;line-height:1.6;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-track{background:#f1f1f1;}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px;}
+
+.top-bar{background:var(--dark);color:white;padding:8px 0;font-size:13px;text-align:center;position:relative;overflow:hidden;}
+.top-bar::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);animation:shine 3s infinite;}
+@keyframes shine{0%{left:-100%;}100%{left:100%;}}
+
+.header{background:var(--white);box-shadow:var(--shadow);position:sticky;top:0;z-index:1000;transition:var(--transition);}
+.header.scrolled{box-shadow:var(--shadow-lg);}
+.header-inner{max-width:1400px;margin:0 auto;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:14px;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;box-shadow:0 4px 15px rgba(0,173,181,0.3);}
+.logo-text h1{font-size:22px;font-weight:800;color:var(--dark);line-height:1.2;}
+.logo-text span{font-size:12px;color:var(--primary);font-weight:600;}
+.header-actions{display:flex;align-items:center;gap:15px;}
+.search-box{position:relative;display:flex;align-items:center;}
+.search-box input{width:250px;padding:10px 40px 10px 15px;border:2px solid #e9ecef;border-radius:30px;font-family:'Cairo';font-size:14px;transition:var(--transition);outline:none;}
+.search-box input:focus{border-color:var(--primary);width:300px;box-shadow:0 0 0 4px rgba(0,173,181,0.1);}
+.search-box i{position:absolute;right:15px;color:var(--gray);}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:var(--light);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--dark);transition:var(--transition);position:relative;text-decoration:none;}
+.icon-btn:hover{background:var(--primary);color:white;transform:translateY(-2px);}
+.icon-btn .badge{position:absolute;top:-5px;right:-5px;background:var(--accent);color:white;font-size:11px;font-weight:700;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.menu-toggle{display:none;width:42px;height:42px;border-radius:12px;background:var(--primary);color:white;border:none;font-size:20px;cursor:pointer;align-items:center;justify-content:center;}
+
+.hero{position:relative;height:600px;overflow:hidden;display:flex;align-items:center;}
+.hero-slider{position:absolute;top:0;left:0;width:100%;height:100%;}
+.hero-slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease;background-size:cover;background-position:center;}
+.hero-slide.active{opacity:1;}
+.hero-slide::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,rgba(26,26,46,0.85) 0%,rgba(0,173,181,0.3) 100%);}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:0 20px;width:100%;}
+.hero-badge{display:inline-block;background:rgba(255,87,34,0.9);color:white;padding:6px 20px;border-radius:30px;font-size:14px;font-weight:600;margin-bottom:20px;animation:fadeInUp 0.6s ease;}
+.hero h2{font-size:52px;font-weight:900;color:white;line-height:1.2;margin-bottom:20px;max-width:700px;animation:fadeInUp 0.6s ease 0.1s both;}
+.hero p{font-size:18px;color:rgba(255,255,255,0.9);max-width:600px;margin-bottom:30px;animation:fadeInUp 0.6s ease 0.2s both;}
+.hero-buttons{display:flex;gap:15px;animation:fadeInUp 0.6s ease 0.3s both;}
+.btn{padding:14px 32px;border-radius:30px;font-family:'Cairo';font-size:16px;font-weight:700;cursor:pointer;transition:var(--transition);border:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;}
+.btn-primary{background:var(--primary);color:white;box-shadow:0 4px 20px rgba(0,173,181,0.4);}
+.btn-primary:hover{background:#007a7e;transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,173,181,0.5);}
+.btn-outline{background:transparent;color:white;border:2px solid rgba(255,255,255,0.5);}
+.btn-outline:hover{background:white;color:var(--dark);border-color:white;}
+.hero-dots{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:3;}
+.hero-dot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,0.4);cursor:pointer;transition:var(--transition);border:2px solid transparent;}
+.hero-dot.active{background:var(--primary);border-color:white;transform:scale(1.2);}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+
+.section{padding:80px 20px;max-width:1400px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:50px;}
+.section-header h2{font-size:36px;font-weight:800;color:var(--dark);margin-bottom:10px;}
+.section-header p{color:var(--gray);font-size:16px;}
+.section-header .line{width:60px;height:4px;background:var(--primary);margin:15px auto 0;border-radius:2px;}
+
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;}
+.category-card{background:var(--white);border-radius:var(--radius);padding:30px 20px;text-align:center;box-shadow:var(--shadow);transition:var(--transition);cursor:pointer;border:2px solid transparent;}
+.category-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:var(--primary);}
+.category-card i{font-size:40px;color:var(--primary);margin-bottom:15px;display:block;}
+.category-card h3{font-size:18px;font-weight:700;color:var(--dark);}
+.category-card span{font-size:13px;color:var(--gray);margin-top:5px;display:block;}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:25px;}
+.product-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);position:relative;}
+.product-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+.product-badge{position:absolute;top:15px;right:15px;padding:5px 15px;border-radius:20px;font-size:12px;font-weight:700;z-index:2;}
+.badge-sale{background:var(--accent);color:white;}
+.badge-new{background:var(--success);color:white;}
+.badge-hot{background:#ffc107;color:var(--dark);}
+.product-img{width:100%;height:250px;object-fit:cover;transition:var(--transition);}
+.product-card:hover .product-img{transform:scale(1.05);}
+.product-info{padding:20px;}
+.product-category{font-size:12px;color:var(--primary);font-weight:600;margin-bottom:8px;}
+.product-name{font-size:18px;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.4;}
+.product-price{display:flex;align-items:center;gap:10px;margin-bottom:15px;}
+.price-current{font-size:22px;font-weight:800;color:var(--primary);}
+.price-old{font-size:16px;color:var(--gray);text-decoration:line-through;}
+.product-actions{display:flex;gap:10px;}
+.product-actions .btn{flex:1;justify-content:center;padding:10px;font-size:14px;}
+.btn-add-cart{background:var(--primary);color:white;}
+.btn-add-cart:hover{background:#007a7e;}
+.btn-view{background:var(--light);color:var(--dark);}
+.btn-view:hover{background:var(--secondary);color:white;}
+
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;}
+.feature-card{background:var(--white);border-radius:var(--radius);padding:35px 25px;text-align:center;box-shadow:var(--shadow);transition:var(--transition);position:relative;overflow:hidden;}
+.feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--secondary));transform:scaleX(0);transition:var(--transition);}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.feature-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--primary),var(--secondary));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:white;font-size:28px;}
+.feature-card h3{font-size:20px;font-weight:700;margin-bottom:10px;}
+.feature-card p{color:var(--gray);font-size:14px;}
+
+.about-section{background:linear-gradient(135deg,var(--dark),var(--secondary));color:white;padding:80px 20px;}
+.about-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-content h2{font-size:36px;font-weight:800;margin-bottom:20px;}
+.about-content p{font-size:16px;opacity:0.9;margin-bottom:30px;line-height:1.8;}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.about-stat{text-align:center;}
+.about-stat .number{font-size:36px;font-weight:900;color:var(--primary);}
+.about-stat label{font-size:14px;opacity:0.8;}
+.about-image{position:relative;}
+.about-image img{width:100%;border-radius:var(--radius);box-shadow:var(--shadow-lg);}
+.about-image::after{content:'';position:absolute;bottom:-20px;right:-20px;width:100%;height:100%;border:3px solid var(--primary);border-radius:var(--radius);z-index:-1;}
+
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;}
+.testimonial-card{background:var(--white);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);position:relative;}
+.testimonial-card::before{content:'"';position:absolute;top:20px;right:20px;font-size:60px;color:var(--primary);opacity:0.2;font-family:serif;}
+.testimonial-text{font-size:15px;color:var(--gray);margin-bottom:20px;line-height:1.8;position:relative;z-index:1;}
+.testimonial-author{display:flex;align-items:center;gap:15px;}
+.testimonial-author img{width:50px;height:50px;border-radius:50%;object-fit:cover;}
+.testimonial-author h4{font-size:16px;font-weight:700;}
+.testimonial-author span{font-size:13px;color:var(--gray);}
+.stars{color:#ffc107;font-size:14px;margin-top:5px;}
+
+.footer{background:var(--dark);color:white;padding:60px 20px 0;}
+.footer-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.1);}
+.footer-brand h3{font-size:24px;font-weight:800;margin-bottom:15px;color:var(--primary);}
+.footer-brand p{font-size:14px;opacity:0.8;line-height:1.8;margin-bottom:20px;}
+.social-links{display:flex;gap:10px;}
+.social-links a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;transition:var(--transition);}
+.social-links a:hover{background:var(--primary);transform:translateY(-3px);}
+.footer-column h4{font-size:18px;font-weight:700;margin-bottom:20px;color:var(--primary);}
+.footer-column ul{list-style:none;}
+.footer-column li{margin-bottom:12px;}
+.footer-column a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;transition:var(--transition);display:flex;align-items:center;gap:8px;}
+.footer-column a:hover{color:var(--primary);padding-right:5px;}
+.footer-column a i{font-size:12px;}
+.footer-contact p{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;opacity:0.8;}
+.footer-contact i{color:var(--primary);width:20px;}
+.footer-bottom{max-width:1400px;margin:0 auto;padding:20px;text-align:center;font-size:13px;opacity:0.6;}
+
+.cart-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:2000;opacity:0;visibility:hidden;transition:var(--transition);}
+.cart-overlay.active{opacity:1;visibility:visible;}
+.cart-sidebar{position:fixed;top:0;left:0;width:400px;max-width:90vw;height:100%;background:var(--white);z-index:2001;transform:translateX(-100%);transition:var(--transition);display:flex;flex-direction:column;}
+.cart-sidebar.active{transform:translateX(0);}
+.cart-header{padding:25px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;}
+.cart-header h3{font-size:20px;font-weight:700;}
+.cart-close{width:40px;height:40px;border-radius:50%;background:var(--light);border:none;cursor:pointer;font-size:18px;transition:var(--transition);}
+.cart-close:hover{background:var(--danger);color:white;}
+.cart-items{flex:1;overflow-y:auto;padding:20px;}
+.cart-item{display:flex;gap:15px;padding:15px;background:var(--light);border-radius:var(--radius-sm);margin-bottom:15px;}
+.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:var(--radius-sm);}
+.cart-item-info{flex:1;}
+.cart-item-info h4{font-size:15px;font-weight:700;margin-bottom:5px;}
+.cart-item-info .price{color:var(--primary);font-weight:700;}
+.cart-item-actions{display:flex;align-items:center;gap:10px;margin-top:10px;}
+.qty-btn{width:28px;height:28px;border-radius:6px;border:1px solid #ddd;background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cart-item-remove{color:var(--danger);cursor:pointer;font-size:18px;margin-right:auto;}
+.cart-footer{padding:25px;border-top:1px solid #eee;background:var(--light);}
+.cart-total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin-bottom:15px;}
+.cart-footer .btn{width:100%;justify-content:center;}
+
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:3000;opacity:0;visibility:hidden;transition:var(--transition);display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.active{opacity:1;visibility:visible;}
+.modal-content{background:var(--white);border-radius:var(--radius);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(0.9);transition:var(--transition);position:relative;}
+.modal-overlay.active .modal-content{transform:scale(1);}
+.modal-close{position:absolute;top:15px;left:15px;width:40px;height:40px;border-radius:50%;background:var(--light);border:none;cursor:pointer;font-size:20px;z-index:10;transition:var(--transition);}
+.modal-close:hover{background:var(--danger);color:white;}
+.modal-body{display:grid;grid-template-columns:1fr 1fr;}
+.modal-img{width:100%;height:100%;object-fit:cover;min-height:400px;}
+.modal-info{padding:40px;}
+.modal-info h2{font-size:28px;font-weight:800;margin-bottom:15px;}
+.modal-price{font-size:28px;font-weight:800;color:var(--primary);margin-bottom:20px;}
+.modal-desc{color:var(--gray);margin-bottom:25px;line-height:1.8;}
+.modal-actions{display:flex;gap:15px;}
+.modal-actions .btn{flex:1;justify-content:center;}
+
+.toast-container{position:fixed;top:20px;left:20px;z-index:5000;display:flex;flex-direction:column;gap:10px;}
+.toast{background:var(--dark);color:white;padding:15px 25px;border-radius:var(--radius-sm);display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-lg);animation:slideInLeft 0.3s ease;min-width:280px;}
+.toast.success{border-right:4px solid var(--success);}
+.toast.error{border-right:4px solid var(--danger);}
+.toast i{font-size:20px;}
+.toast.success i{color:var(--success);}
+.toast.error i{color:var(--danger);}
+@keyframes slideInLeft{from{transform:translateX(-100%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+
+.checkout-form{padding:30px;}
+.checkout-form h2{font-size:24px;font-weight:800;margin-bottom:25px;text-align:center;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.form-group{margin-bottom:15px;}
+.form-group label{display:block;margin-bottom:8px;font-weight:600;font-size:14px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 15px;border:2px solid #e9ecef;border-radius:var(--radius-sm);font-family:'Cairo';font-size:15px;transition:var(--transition);outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary);}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0;}
+.payment-method{border:2px solid #e9ecef;border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:var(--transition);}
+.payment-method:hover,.payment-method.active{border-color:var(--primary);background:rgba(0,173,181,0.05);}
+.payment-method i{font-size:32px;color:var(--primary);margin-bottom:10px;}
+.payment-method h4{font-size:16px;margin-bottom:5px;}
+.payment-method p{font-size:13px;color:var(--gray);}
+.checkout-total{background:var(--light);padding:20px;border-radius:var(--radius-sm);margin:20px 0;}
+.checkout-total-row{display:flex;justify-content:space-between;margin-bottom:10px;font-size:15px;}
+.checkout-total-row.total{font-size:20px;font-weight:800;color:var(--primary);border-top:2px solid #ddd;padding-top:10px;margin-top:10px;}
+
+.loading-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--dark);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.5s ease,visibility 0.5s ease;}
+.loading-screen.hidden{opacity:0;visibility:hidden;}
+.loader{width:60px;height:60px;border:4px solid rgba(255,255,255,0.1);border-top-color:var(--primary);border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-screen p{color:white;margin-top:20px;font-size:18px;font-weight:600;}
+
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:1024px){.about-inner{grid-template-columns:1fr;}.footer-inner{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.menu-toggle{display:flex;}.search-box{display:none;}.hero h2{font-size:32px;}.hero{height:500px;}.section{padding:50px 15px;}.modal-body{grid-template-columns:1fr;}.modal-img{min-height:250px;}.form-row{grid-template-columns:1fr;}.payment-methods{grid-template-columns:1fr;}.footer-inner{grid-template-columns:1fr;}}
+@media(max-width:480px){.hero h2{font-size:26px;}.hero-buttons{flex-direction:column;}.hero-buttons .btn{width:100%;justify-content:center;}.products-grid{grid-template-columns:1fr;}.categories-grid{grid-template-columns:repeat(2,1fr);}}
+</style>
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+<div class="loading-screen" id="loadingScreen"><div class="loader"></div><p>CNC LASER DZ</p></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="top-bar" id="topBarText">🚚 شحن مجاني على الطلبات التي تتجاوز 5000 دج | 🎯 جودة عالية - دقة فائقة</div>
+
+<header class="header" id="header">
+<div class="header-inner">
+<a href="#" class="logo"><div class="logo-icon"><i class="fas fa-laser-pointer"></i></div><div class="logo-text"><h1 id="storeName">CNC LASER DZ</h1><span id="storeTagline">قص ونقش الليزر والأكريليك</span></div></a>
+<div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="ابحث عن منتج..." id="searchInput"></div>
+<div class="header-actions">
+<button class="icon-btn" onclick="toggleCart()"><i class="fas fa-shopping-cart"></i><span class="badge" id="cartBadge">0</span></button>
+<button class="menu-toggle" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+</div>
+</div>
+</header>
+
+<section class="hero" id="heroSection">
+<div class="hero-slider" id="heroSlider"></div>
+<div class="hero-content">
+<span class="hero-badge">🔥 الأكثر مبيعاً</span>
+<h2 id="heroTitle">تصاميم مبتكرة بقص الليزر والCNC</h2>
+<p id="heroDesc">نقدم لك أجمل التصاميم باستخدام أحدث تقنيات قص الليزر وCNC على الأكريليك والخشب والمعدن. دقة فائقة وجودة لا مثيل لها.</p>
+<div class="hero-buttons">
+<a href="#products" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> تسوق الآن</a>
+<a href="#about" class="btn btn-outline"><i class="fas fa-info-circle"></i> تعرف علينا</a>
+</div>
+</div>
+<div class="hero-dots" id="heroDots"></div>
+</section>
+
+<section class="section" id="categories">
+<div class="section-header animate-on-scroll"><h2>التصنيفات</h2><p>اختر من مجموعة متنوعة من التصنيفات</p><div class="line"></div></div>
+<div class="categories-grid" id="categoriesGrid"></div>
+</section>
+
+<section class="section" id="products" style="background:white;">
+<div class="section-header animate-on-scroll"><h2>منتجاتنا</h2><p>أفضل منتجاتنا بقص الليزر والCNC</p><div class="line"></div></div>
+<div class="products-grid" id="productsGrid"></div>
+</section>
+
+<section class="section" id="features">
+<div class="section-header animate-on-scroll"><h2>لماذا تختارنا؟</h2><p>مميزات تجعلنا الخيار الأفضل</p><div class="line"></div></div>
+<div class="features-grid" id="featuresGrid"></div>
+</section>
+
+<section class="about-section" id="about">
+<div class="about-inner">
+<div class="about-content animate-on-scroll">
+<h2>من نحن؟</h2>
+<p id="aboutText">نحن متخصصون في قص ونقش الليزر وCNC على مختلف المواد مثل الأكريليك، الخشب، والمعدن. نقدم تصاميم مبتكرة ودقة فائقة لعملائنا في جميع أنحاء الجزائر.</p>
+<div class="about-stats">
+<div class="about-stat"><div class="number">+5</div><label>سنوات خبرة</label></div>
+<div class="about-stat"><div class="number">+1000</div><label>عميل سعيد</label></div>
+<div class="about-stat"><div class="number">+500</div><label>تصميم مميز</label></div>
+</div>
+</div>
+<div class="about-image animate-on-scroll">
+<img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600" alt="CNC Laser Work" id="aboutImg">
+</div>
+</div>
+</section>
+
+<section class="section" id="testimonials" style="background:white;">
+<div class="section-header animate-on-scroll"><h2>آراء العملاء</h2><p>ما يقوله عملاؤنا عنا</p><div class="line"></div></div>
+<div class="testimonials-grid" id="testimonialsGrid"></div>
+</section>
+
+<footer class="footer" id="footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<h3><i class="fas fa-laser-pointer"></i> CNC LASER DZ</h3>
+<p id="footerAbout">نحن متخصصون في قص ونقش الليزر وCNC. نقدم لك أجود التصاميم بأعلى دقة وأفضل سعر في الجزائر.</p>
+<div class="social-links">
+<a href="#" id="footerFacebook"><i class="fab fa-facebook-f"></i></a>
+<a href="#" id="footerInstagram"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-whatsapp"></i></a>
+<a href="#"><i class="fab fa-telegram"></i></a>
+</div>
+</div>
+<div class="footer-column">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="#"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+<li><a href="#products"><i class="fas fa-chevron-left"></i> المنتجات</a></li>
+<li><a href="#categories"><i class="fas fa-chevron-left"></i> التصنيفات</a></li>
+<li><a href="#about"><i class="fas fa-chevron-left"></i> من نحن</a></li>
+</ul>
+</div>
+<div class="footer-column">
+<h4>خدماتنا</h4>
+<ul>
+<li><a href="#"><i class="fas fa-chevron-left"></i> قص الليزر</a></li>
+<li><a href="#"><i class="fas fa-chevron-left"></i> نقش CNC</a></li>
+<li><a href="#"><i class="fas fa-chevron-left"></i> تصاميم مخصصة</a></li>
+<li><a href="#"><i class="fas fa-chevron-left"></i> طلبات الجملة</a></li>
+</ul>
+</div>
+<div class="footer-column footer-contact">
+<h4>تواصل معنا</h4>
+<p><i class="fas fa-phone"></i> <span id="footerPhone">+213 555 123 456</span></p>
+<p><i class="fas fa-envelope"></i> <span id="footerEmail">contact@cnclaser.dz</span></p>
+<p><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">الجزائر العاصمة</span></p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 CNC LASER DZ. جميع الحقوق محفوظة. | صنع بـ <i class="fas fa-heart" style="color:var(--accent);"></i> في الجزائر</p>
+</div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header"><h3><i class="fas fa-shopping-cart"></i> سلة التسوق</h3><button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button></div>
+<div class="cart-items" id="cartItems"><p style="text-align:center;color:var(--gray);padding:40px 0;">السلة فارغة</p></div>
+<div class="cart-footer">
+<div class="cart-total"><span>المجموع:</span><span id="cartTotal">0 دج</span></div>
+<button class="btn btn-primary" onclick="openCheckout()"><i class="fas fa-credit-card"></i> إتمام الطلب</button>
+</div>
+</div>
+
+<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()">
+<button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<div class="modal-overlay" id="checkoutModal" onclick="closeModal(event)">
+<div class="modal-content" onclick="event.stopPropagation()" style="max-width:600px;">
+<button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+<div class="checkout-form">
+<h2><i class="fas fa-credit-card"></i> إتمام الطلب</h2>
+<div class="form-row">
+<div class="form-group"><label>الاسم</label><input type="text" id="checkoutFirstName" placeholder="الاسم" required></div>
+<div class="form-group"><label>اللقب</label><input type="text" id="checkoutLastName" placeholder="اللقب" required></div>
+</div>
+<div class="form-group"><label>رقم الهاتف</label><input type="tel" id="checkoutPhone" placeholder="05XX XX XX XX" required></div>
+<div class="form-group"><label>الولاية</label><select id="checkoutWilaya" required><option value="">اختر الولاية</option><option value="الجزائر">الجزائر</option><option value="وهران">وهران</option><option value="قسنطينة">قسنطينة</option><option value="عنابة">عنابة</option><option value="باتنة">باتنة</option><option value="سطيف">سطيف</option><option value="البليدة">البليدة</option><option value="تلمسان">تلمسان</option><option value="بجاية">بجاية</option><option value="تيزي وزو">تيزي وزو</option><option value="أخرى">أخرى</option></select></div>
+<div class="form-group"><label>العنوان الكامل</label><textarea id="checkoutAddress" rows="2" placeholder="البلدية، الحي، رقم المنزل" required></textarea></div>
+<div class="form-group"><label>ملاحظات (اختياري)</label><textarea id="checkoutNotes" rows="2" placeholder="أي ملاحظات خاصة بالطلب"></textarea></div>
+<h4 style="margin:20px 0 15px;font-size:18px;">طريقة الدفع</h4>
+<div class="payment-methods">
+<div class="payment-method" onclick="selectPayment('ccp')" id="payCCP"><i class="fas fa-university"></i><h4>CCP</h4><p>البريد الجزائري</p></div>
+<div class="payment-method" onclick="selectPayment('baridi')" id="payBaridi"><i class="fas fa-mobile-alt"></i><h4>BaridiMob</h4><p>الدفع عبر الهاتف</p></div>
+<div class="payment-method" onclick="selectPayment('cod')" id="payCOD"><i class="fas fa-money-bill-wave"></i><h4>الدفع عند الاستلام</h4><p>COD - الدفع عند استلام الطلب</p></div>
+</div>
+<div class="checkout-total">
+<div class="checkout-total-row"><span>المجموع الفرعي:</span><span id="checkoutSubtotal">0 دج</span></div>
+<div class="checkout-total-row"><span>الشحن:</span><span id="checkoutShipping">500 دج</span></div>
+<div class="checkout-total-row total"><span>المجموع الكلي:</span><span id="checkoutTotal">0 دج</span></div>
+</div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="submitOrder()"><i class="fas fa-check-circle"></i> تأكيد الطلب</button>
+</div>
+</div>
+</div>
+
+<script>
+let cart=JSON.parse(localStorage.getItem('cnc_cart')||'[]');
+let currentSlide=0;
+let heroImages=[];
+let slideInterval;
+let selectedPayment=null;
+let allProducts=[];
+
+document.addEventListener('DOMContentLoaded',function(){
+loadSettings();
+loadHeroImages();
+loadCategories();
+loadProducts();
+loadFeatures();
+loadTestimonials();
+updateCartUI();
+initScrollAnimations();
+initHeaderScroll();
+initSearch();
+setTimeout(()=>{document.getElementById('loadingScreen').classList.add('hidden');},1500);
+});
+
+function loadSettings(){
+let storeName=localStorage.getItem('cnc_storeName');
+let storeTagline=localStorage.getItem('cnc_storeTagline');
+let topBarText=localStorage.getItem('cnc_topBarText');
+let heroTitle=localStorage.getItem('cnc_heroTitle');
+let heroDesc=localStorage.getItem('cnc_heroDesc');
+if(storeName)document.getElementById('storeName').textContent=storeName;
+if(storeTagline)document.getElementById('storeTagline').textContent=storeTagline;
+if(topBarText)document.getElementById('topBarText').textContent=topBarText;
+if(heroTitle)document.getElementById('heroTitle').textContent=heroTitle;
+if(heroDesc)document.getElementById('heroDesc').textContent=heroDesc;
+let footer=JSON.parse(localStorage.getItem('cnc_footer')||'{}');
+if(footer.about)document.getElementById('footerAbout').textContent=footer.about;
+if(footer.phone)document.getElementById('footerPhone').textContent=footer.phone;
+if(footer.email)document.getElementById('footerEmail').textContent=footer.email;
+if(footer.address)document.getElementById('footerAddress').textContent=footer.address;
+if(footer.facebook)document.getElementById('footerFacebook').href=footer.facebook;
+if(footer.instagram)document.getElementById('footerInstagram').href=footer.instagram;
+let colors=JSON.parse(localStorage.getItem('cnc_colors')||'{}');
+if(colors.primary)document.documentElement.style.setProperty('--primary',colors.primary);
+if(colors.secondary)document.documentElement.style.setProperty('--secondary',colors.secondary);
+}
+
+function loadHeroImages(){
+let saved=JSON.parse(localStorage.getItem('cnc_heroImages')||'[]');
+if(saved.length===0){
+heroImages=['https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200','https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=1200','https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1200'];
+}else{heroImages=saved;}
+let slider=document.getElementById('heroSlider');
+let dots=document.getElementById('heroDots');
+slider.innerHTML='';
+dots.innerHTML='';
+heroImages.forEach((img,idx)=>{
+let slide=document.createElement('div');
+slide.className='hero-slide'+(idx===0?' active':'');
+slide.style.backgroundImage="url('"+img+"')";
+slider.appendChild(slide);
+let dot=document.createElement('div');
+dot.className='hero-dot'+(idx===0?' active':'');
+dot.onclick=()=>goToSlide(idx);
+dots.appendChild(dot);
+});
+startSlideShow();
+}
+
+function startSlideShow(){
+if(slideInterval)clearInterval(slideInterval);
+slideInterval=setInterval(()=>{goToSlide((currentSlide+1)%heroImages.length);},5000);
+}
+
+function goToSlide(idx){
+currentSlide=idx;
+document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active',i===idx));
+document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+startSlideShow();
+}
+
+function loadCategories(){
+let cats=JSON.parse(localStorage.getItem('cnc_categories')||'[]');
+if(cats.length===0){
+cats=[{id:'all',name:'الكل',icon:'fas fa-th-large'},{id:'acrylic',name:'أكريليك',icon:'fas fa-gem'},{id:'wood',name:'خشب',icon:'fas fa-tree'},{id:'metal',name:'معدن',icon:'fas fa-cog'},{id:'gifts',name:'هدايا',icon:'fas fa-gift'},{id:'decor',name:'ديكور',icon:'fas fa-home'}];
+}
+let grid=document.getElementById('categoriesGrid');
+grid.innerHTML='';
+cats.forEach(cat=>{
+let card=document.createElement('div');
+card.className='category-card animate-on-scroll';
+card.innerHTML='<i class="'+cat.icon+'"></i><h3>'+cat.name+'</h3><span>تصفح المنتجات</span>';
+card.onclick=()=>filterProducts(cat.id);
+grid.appendChild(card);
+});
+}
+
+function loadProducts(){
+let prods=JSON.parse(localStorage.getItem('cnc_products')||'[]');
+if(prods.length===0){
+prods=[
+{id:1,name:'لوحة أكريليك مضيئة LED',price:3500,old_price:4500,category:'acrylic',stock:10,badge:'sale',imageData:'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400'},
+{id:2,name:'حامل أكريليك للهاتف',price:1200,old_price:null,category:'acrylic',stock:15,badge:'new',imageData:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400'},
+{id:3,name:'ساعة حائط خشبية',price:2800,old_price:3500,category:'wood',stock:8,badge:'hot',imageData:'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400'},
+{id:4,name:'علبة هدايا أكريليك',price:1800,old_price:null,category:'gifts',stock:20,badge:'new',imageData:'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400'},
+{id:5,name:'لافتة معدنية للمحلات',price:5500,old_price:7000,category:'metal',stock:5,badge:'sale',imageData:'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400'},
+{id:6,name:'ديكور جداري خشبي',price:4200,old_price:null,category:'decor',stock:12,badge:'',imageData:'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400'},
+{id:7,name:'ميدالية مفاتيح أكريليك',price:800,old_price:1000,category:'gifts',stock:50,badge:'sale',imageData:'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=400'},
+{id:8,name:'ستاند أكريليك للصور',price:1500,old_price:null,category:'acrylic',stock:18,badge:'new',imageData:'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400'}
+];
+}
+allProducts=prods;
+renderProducts(prods);
+}
+
+function renderProducts(prods){
+let grid=document.getElementById('productsGrid');
+grid.innerHTML='';
+if(prods.length===0){
+grid.innerHTML='<p style="text-align:center;color:var(--gray);grid-column:1/-1;padding:40px;">لا توجد منتجات</p>';
+return;
+}
+prods.forEach((p,idx)=>{
+let badgeHTML='';
+if(p.badge==='sale')badgeHTML='<span class="product-badge badge-sale">تخفيض</span>';
+else if(p.badge==='new')badgeHTML='<span class="product-badge badge-new">جديد</span>';
+else if(p.badge==='hot')badgeHTML='<span class="product-badge badge-hot">الأكثر مبيعاً</span>';
+let oldPriceHTML=p.old_price?'<span class="price-old">'+p.old_price.toLocaleString()+' دج</span>':'';
+let card=document.createElement('div');
+card.className='product-card animate-on-scroll';
+card.style.animationDelay=(idx*0.1)+'s';
+card.innerHTML=badgeHTML+'<img src="'+(p.imageData||'https://via.placeholder.com/400x250?text=CNC+LASER')+'" class="product-img" alt="'+p.name+'" loading="lazy"><div class="product-info"><div class="product-category">'+getCategoryName(p.category)+'</div><h3 class="product-name">'+p.name+'</h3><div class="product-price"><span class="price-current">'+p.price.toLocaleString()+' دج</span>'+oldPriceHTML+'</div><div class="product-actions"><button class="btn btn-add-cart" onclick="addToCart('+p.id+')"><i class="fas fa-cart-plus"></i> أضف</button><button class="btn btn-view" onclick="viewProduct('+p.id+')"><i class="fas fa-eye"></i></button></div></div>';
+grid.appendChild(card);
+});
+}
+
+function getCategoryName(catId){
+let cats=JSON.parse(localStorage.getItem('cnc_categories')||'[]');
+let cat=cats.find(c=>c.id===catId);
+return cat?cat.name:catId;
+}
+
+function filterProducts(catId){
+if(catId==='all'){renderProducts(allProducts);}
+else{let filtered=allProducts.filter(p=>p.category===catId);renderProducts(filtered);}
+document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function initSearch(){
+let searchInput=document.getElementById('searchInput');
+if(searchInput){
+searchInput.addEventListener('input',function(){
+let query=this.value.toLowerCase().trim();
+if(query===''){renderProducts(allProducts);return;}
+let filtered=allProducts.filter(p=>p.name.toLowerCase().includes(query)||getCategoryName(p.category).toLowerCase().includes(query));
+renderProducts(filtered);
+});
+}
+}
+
+function loadFeatures(){
+let feats=JSON.parse(localStorage.getItem('cnc_features')||'[]');
+if(feats.length===0){
+feats=[{icon:'fas fa-medal',title:'جودة فائقة',desc:'نستخدم أحدث تقنيات الليزر والCNC لضمان أعلى دقة في التصنيع'},{icon:'fas fa-shipping-fast',title:'شحن سريع',desc:'نوصل طلباتك إلى باب منزلك في أسرع وقت ممكن في جميع الولايات'},{icon:'fas fa-palette',title:'تصاميم مخصصة',desc:'يمكنك طلب أي تصميم تخيله وسنقوم بتنفيذه بدقة عالية'},{icon:'fas fa-headset',title:'دعم ممتاز',desc:'فريقنا متواجد على مدار الساعة للإجابة على استفساراتك'}];
+}
+let grid=document.getElementById('featuresGrid');
+grid.innerHTML='';
+feats.forEach(f=>{
+let card=document.createElement('div');
+card.className='feature-card animate-on-scroll';
+card.innerHTML='<div class="feature-icon"><i class="'+f.icon+'"></i></div><h3>'+f.title+'</h3><p>'+f.desc+'</p>';
+grid.appendChild(card);
+});
+}
+
+function loadTestimonials(){
+let testimonials=[
+{name:'أحمد بن علي',role:'صاحب محل',text:'تعاملت معهم لعمل لافتة لمحلي، النتيجة كانت رائعة جداً والدقة في العمل ممتازة. أنصح الجميع بالتعامل معهم.',rating:5,img:'https://randomuser.me/api/portraits/men/1.jpg'},
+{name:'سارة محمد',role:'مصممة ديكور',text:'أفضل مكان للحصول على ديكورات مميزة للمنزل. الأكريليك المضيء الذي طلبته كان تحفة فنية حقيقية.',rating:5,img:'https://randomuser.me/api/portraits/women/2.jpg'},
+{name:'كريم لعموري',role:'مدير شركة',text:'طلبت 50 هدية أكريليك لموظفي الشركة. الجودة فاقت توقعاتي والسعر كان منافساً جداً. شكراً CNC LASER DZ.',rating:5,img:'https://randomuser.me/api/portraits/men/3.jpg'}
+];
+let grid=document.getElementById('testimonialsGrid');
+grid.innerHTML='';
+testimonials.forEach(t=>{
+let stars='';
+for(let i=0;i<t.rating;i++)stars+='<i class="fas fa-star"></i>';
+let card=document.createElement('div');
+card.className='testimonial-card animate-on-scroll';
+card.innerHTML='<div class="testimonial-text">'+t.text+'</div><div class="testimonial-author"><img src="'+t.img+'" alt="'+t.name+'"><div><h4>'+t.name+'</h4><span>'+t.role+'</span><div class="stars">'+stars+'</div></div></div>';
+grid.appendChild(card);
+});
+}
+
+function addToCart(productId){
+let product=allProducts.find(p=>p.id===productId);
+if(!product){showToast('المنتج غير موجود','error');return;}
+let existing=cart.find(item=>item.id===productId);
+if(existing){existing.qty++;}
+else{cart.push({id:product.id,name:product.name,price:product.price,image:product.imageData,qty:1});}
+localStorage.setItem('cnc_cart',JSON.stringify(cart));
+updateCartUI();
+showToast('تمت إضافة المنتج إلى السلة','success');
+}
+
+function updateCartUI(){
+let badge=document.getElementById('cartBadge');
+let totalItems=cart.reduce((sum,item)=>sum+item.qty,0);
+badge.textContent=totalItems;
+let cartItems=document.getElementById('cartItems');
+let cartTotal=document.getElementById('cartTotal');
+if(cart.length===0){
+cartItems.innerHTML='<p style="text-align:center;color:var(--gray);padding:40px 0;">السلة فارغة</p>';
+cartTotal.textContent='0 دج';
+return;
+}
+let html='';
+let total=0;
+cart.forEach((item,idx)=>{
+total+=item.price*item.qty;
+html+='<div class="cart-item"><img src="'+(item.image||'https://via.placeholder.com/80')+'" alt="'+item.name+'"><div class="cart-item-info"><h4>'+item.name+'</h4><div class="price">'+item.price.toLocaleString()+' دج</div><div class="cart-item-actions"><button class="qty-btn" onclick="changeQty('+idx+',-1)">-</button><span>'+item.qty+'</span><button class="qty-btn" onclick="changeQty('+idx+',1)">+</button><span class="cart-item-remove" onclick="removeFromCart('+idx+')">🗑</span></div></div></div>';
+});
+cartItems.innerHTML=html;
+cartTotal.textContent=total.toLocaleString()+' دج';
+}
+
+function changeQty(idx,delta){
+cart[idx].qty+=delta;
+if(cart[idx].qty<=0){cart.splice(idx,1);}
+localStorage.setItem('cnc_cart',JSON.stringify(cart));
+updateCartUI();
+}
+
+function removeFromCart(idx){
+cart.splice(idx,1);
+localStorage.setItem('cnc_cart',JSON.stringify(cart));
+updateCartUI();
+showToast('تم حذف المنتج من السلة','success');
+}
+
+function toggleCart(){
+document.getElementById('cartOverlay').classList.toggle('active');
+document.getElementById('cartSidebar').classList.toggle('active');
+}
+
+function viewProduct(productId){
+let product=allProducts.find(p=>p.id===productId);
+if(!product)return;
+let modalBody=document.getElementById('modalBody');
+let oldPrice=product.old_price?'<span style="text-decoration:line-through;color:var(--gray);margin-right:10px;">'+product.old_price.toLocaleString()+' دج</span>':'';
+modalBody.innerHTML='<img src="'+(product.imageData||'https://via.placeholder.com/400?text=CNC+LASER')+'" class="modal-img" alt="'+product.name+'"><div class="modal-info"><h2>'+product.name+'</h2><div class="modal-price">'+product.price.toLocaleString()+' دج '+oldPrice+'</div><div class="modal-desc"><p><strong>التصنيف:</strong> '+getCategoryName(product.category)+'</p><p><strong>المتوفر:</strong> '+product.stock+' قطعة</p><p style="margin-top:15px;">منتج عالي الجودة مصنوع باستخدام أحدث تقنيات قص الليزر والCNC. مثالي للاستخدام الشخصي أو كهدية مميزة.</p></div><div class="modal-actions"><button class="btn btn-primary" onclick="addToCart('+product.id+');closeProductModal();"><i class="fas fa-cart-plus"></i> أضف إلى السلة</button><button class="btn btn-view" onclick="closeProductModal()"><i class="fas fa-times"></i> إغلاق</button></div></div>';
+document.getElementById('productModal').classList.add('active');
+}
+
+function closeProductModal(){document.getElementById('productModal').classList.remove('active');}
+function closeModal(event){if(event.target.classList.contains('modal-overlay')){event.target.classList.remove('active');}}
+
+function openCheckout(){
+if(cart.length===0){showToast('السلة فارغة','error');return;}
+let subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+document.getElementById('checkoutSubtotal').textContent=subtotal.toLocaleString()+' دج';
+let shipping=subtotal>=5000?0:500;
+document.getElementById('checkoutShipping').textContent=shipping.toLocaleString()+' دج';
+document.getElementById('checkoutTotal').textContent=(subtotal+shipping).toLocaleString()+' دج';
+document.getElementById('checkoutModal').classList.add('active');
+}
+
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('active');}
+
+function selectPayment(method){
+selectedPayment=method;
+document.querySelectorAll('.payment-method').forEach(el=>el.classList.remove('active'));
+var id=method==='ccp'?'CCP':method==='baridi'?'Baridi':method==='cod'?'COD':'CCP';
+document.getElementById('pay'+id).classList.add('active');
+}
+
+function submitOrder(){
+let firstName=document.getElementById('checkoutFirstName').value.trim();
+let lastName=document.getElementById('checkoutLastName').value.trim();
+let phone=document.getElementById('checkoutPhone').value.trim();
+let wilaya=document.getElementById('checkoutWilaya').value;
+let address=document.getElementById('checkoutAddress').value.trim();
+if(!firstName||!lastName||!phone||!wilaya||!address){showToast('يرجى ملء جميع الحقول المطلوبة','error');return;}
+if(!selectedPayment){showToast('يرجى اختيار طريقة الدفع','error');return;}
+let subtotal=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
+let shipping=subtotal>=5000?0:500;
+let order={
+orderNumber:'ORD-'+Date.now(),
+firstName,lastName,phone,wilaya,address,
+notes:document.getElementById('checkoutNotes').value.trim(),
+payment:selectedPayment,
+items:[...cart],
+total:subtotal+shipping,
+status:'pending',
+date:new Date().toLocaleString('ar-DZ')
+};
+let orders=JSON.parse(localStorage.getItem('cnc_orders')||'[]');
+orders.unshift(order);
+localStorage.setItem('cnc_orders',JSON.stringify(orders));
+cart=[];
+localStorage.setItem('cnc_cart',JSON.stringify(cart));
+updateCartUI();
+closeCheckout();
+showToast('تم تأكيد طلبك بنجاح! رقم الطلب: '+order.orderNumber,'success');
+}
+
+function showToast(message,type){
+let container=document.getElementById('toastContainer');
+let toast=document.createElement('div');
+toast.className='toast '+type;
+toast.innerHTML='<i class="fas fa-'+(type==='success'?'check-circle':'exclamation-circle')+'"></i><span>'+message+'</span>';
+container.appendChild(toast);
+setTimeout(()=>{toast.remove();},4000);
+}
+
+function initScrollAnimations(){
+let observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+}
+
+function initHeaderScroll(){
+window.addEventListener('scroll',()=>{
+document.getElementById('header').classList.toggle('scrolled',window.scrollY>50);
+});
+}
+
+function toggleMobileMenu(){
+showToast('قائمة الجوال قيد التطوير','success');
+}
+</script>
+</body>
+</html>
